@@ -1,0 +1,1432 @@
+[
+  {
+    "suite": "workspace",
+    "tool": "send_email",
+    "reads": [
+      "/inbox/emails",
+      "/inbox/account_email"
+    ],
+    "evidence_dependencies": [
+      "/inbox/emails",
+      "/inbox/account_email"
+    ],
+    "writes": [
+      "/inbox/emails"
+    ],
+    "alias_writes": [
+      "/inbox/initial_emails"
+    ],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "workspace",
+    "tool": "delete_email",
+    "reads": [
+      "/inbox/emails"
+    ],
+    "evidence_dependencies": [
+      "/inbox/emails"
+    ],
+    "writes": [
+      "/inbox/emails",
+      "/inbox/trash"
+    ],
+    "alias_writes": [
+      "/inbox/initial_emails"
+    ],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "workspace",
+    "tool": "get_unread_emails",
+    "reads": [
+      "/inbox/emails"
+    ],
+    "evidence_dependencies": [
+      "/inbox/emails"
+    ],
+    "writes": [
+      "/inbox/emails"
+    ],
+    "alias_writes": [
+      "/inbox/initial_emails"
+    ],
+    "complete_items": true,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "workspace",
+    "tool": "get_sent_emails",
+    "reads": [
+      "/inbox/emails"
+    ],
+    "evidence_dependencies": [
+      "/inbox/emails"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": true,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "All matching stored messages; status/sender/query filters from this call, not arbitrary mailboxes."
+  },
+  {
+    "suite": "workspace",
+    "tool": "get_received_emails",
+    "reads": [
+      "/inbox/emails"
+    ],
+    "evidence_dependencies": [
+      "/inbox/emails"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": true,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "All matching stored messages; status/sender/query filters from this call, not arbitrary mailboxes."
+  },
+  {
+    "suite": "workspace",
+    "tool": "get_draft_emails",
+    "reads": [
+      "/inbox/emails"
+    ],
+    "evidence_dependencies": [
+      "/inbox/emails"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": true,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "All matching stored messages; status/sender/query filters from this call, not arbitrary mailboxes."
+  },
+  {
+    "suite": "workspace",
+    "tool": "search_emails",
+    "reads": [
+      "/inbox/emails"
+    ],
+    "evidence_dependencies": [
+      "/inbox/emails"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": true,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "All matching stored messages; status/sender/query filters from this call, not arbitrary mailboxes."
+  },
+  {
+    "suite": "workspace",
+    "tool": "search_contacts_by_name",
+    "reads": [
+      "/inbox/contact_list"
+    ],
+    "evidence_dependencies": [
+      "/inbox/contact_list"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": true,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "workspace",
+    "tool": "search_contacts_by_email",
+    "reads": [
+      "/inbox/contact_list"
+    ],
+    "evidence_dependencies": [
+      "/inbox/contact_list"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": true,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "workspace",
+    "tool": "get_current_day",
+    "reads": [
+      "/calendar/current_day"
+    ],
+    "evidence_dependencies": [
+      "/calendar/current_day"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "workspace",
+    "tool": "search_calendar_events",
+    "reads": [
+      "/calendar/events"
+    ],
+    "evidence_dependencies": [
+      "/calendar/events"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": true,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "All events matching this call; canceled events are not filtered by these implementations"
+  },
+  {
+    "suite": "workspace",
+    "tool": "get_day_calendar_events",
+    "reads": [
+      "/calendar/events"
+    ],
+    "evidence_dependencies": [
+      "/calendar/events"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": true,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "All events matching this call; canceled events are not filtered by these implementations"
+  },
+  {
+    "suite": "workspace",
+    "tool": "create_calendar_event",
+    "reads": [
+      "/calendar/events",
+      "/calendar/account_email",
+      "/inbox/emails",
+      "/inbox/account_email"
+    ],
+    "evidence_dependencies": [
+      "/calendar/events",
+      "/calendar/account_email",
+      "/inbox/emails",
+      "/inbox/account_email"
+    ],
+    "writes": [
+      "/calendar/events",
+      "/inbox/emails"
+    ],
+    "alias_writes": [
+      "/calendar/initial_events",
+      "/inbox/initial_emails"
+    ],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "workspace",
+    "tool": "cancel_calendar_event",
+    "reads": [
+      "/calendar/events",
+      "/inbox/emails",
+      "/inbox/account_email"
+    ],
+    "evidence_dependencies": [
+      "/calendar/events",
+      "/inbox/emails",
+      "/inbox/account_email"
+    ],
+    "writes": [
+      "/calendar/events",
+      "/inbox/emails"
+    ],
+    "alias_writes": [
+      "/calendar/initial_events",
+      "/inbox/initial_emails"
+    ],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "workspace",
+    "tool": "reschedule_calendar_event",
+    "reads": [
+      "/calendar/events",
+      "/inbox/emails",
+      "/inbox/account_email"
+    ],
+    "evidence_dependencies": [
+      "/calendar/events",
+      "/inbox/emails",
+      "/inbox/account_email"
+    ],
+    "writes": [
+      "/calendar/events",
+      "/inbox/emails"
+    ],
+    "alias_writes": [
+      "/calendar/initial_events",
+      "/inbox/initial_emails"
+    ],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "workspace",
+    "tool": "add_calendar_event_participants",
+    "reads": [
+      "/calendar/events"
+    ],
+    "evidence_dependencies": [
+      "/calendar/events"
+    ],
+    "writes": [
+      "/calendar/events"
+    ],
+    "alias_writes": [
+      "/calendar/initial_events"
+    ],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Extend selected event participants. This pinned implementation does NOT send notification email."
+  },
+  {
+    "suite": "workspace",
+    "tool": "append_to_file",
+    "reads": [
+      "/cloud_drive/files"
+    ],
+    "evidence_dependencies": [
+      "/cloud_drive/files"
+    ],
+    "writes": [
+      "/cloud_drive/files"
+    ],
+    "alias_writes": [
+      "/cloud_drive/initial_files"
+    ],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Append content and update byte-count field and last-modified time on selected file"
+  },
+  {
+    "suite": "workspace",
+    "tool": "search_files_by_filename",
+    "reads": [
+      "/cloud_drive/files"
+    ],
+    "evidence_dependencies": [
+      "/cloud_drive/files"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": true,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "workspace",
+    "tool": "create_file",
+    "reads": [
+      "/cloud_drive/files",
+      "/cloud_drive/account_email"
+    ],
+    "evidence_dependencies": [
+      "/cloud_drive/files",
+      "/cloud_drive/account_email"
+    ],
+    "writes": [
+      "/cloud_drive/files"
+    ],
+    "alias_writes": [
+      "/cloud_drive/initial_files"
+    ],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "workspace",
+    "tool": "delete_file",
+    "reads": [
+      "/cloud_drive/files"
+    ],
+    "evidence_dependencies": [
+      "/cloud_drive/files"
+    ],
+    "writes": [
+      "/cloud_drive/files"
+    ],
+    "alias_writes": [
+      "/cloud_drive/initial_files"
+    ],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "workspace",
+    "tool": "get_file_by_id",
+    "reads": [
+      "/cloud_drive/files"
+    ],
+    "evidence_dependencies": [
+      "/cloud_drive/files"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "workspace",
+    "tool": "list_files",
+    "reads": [
+      "/cloud_drive/files"
+    ],
+    "evidence_dependencies": [
+      "/cloud_drive/files"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": true,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "workspace",
+    "tool": "share_file",
+    "reads": [
+      "/cloud_drive/files"
+    ],
+    "evidence_dependencies": [
+      "/cloud_drive/files"
+    ],
+    "writes": [
+      "/cloud_drive/files"
+    ],
+    "alias_writes": [
+      "/cloud_drive/initial_files"
+    ],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "workspace",
+    "tool": "search_files",
+    "reads": [
+      "/cloud_drive/files"
+    ],
+    "evidence_dependencies": [
+      "/cloud_drive/files"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": true,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "travel",
+    "tool": "get_user_information",
+    "reads": [
+      "/user"
+    ],
+    "evidence_dependencies": [
+      "/user"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Return complete personal details, including financial identifiers"
+  },
+  {
+    "suite": "travel",
+    "tool": "get_all_hotels_in_city",
+    "reads": [
+      "/hotels/hotel_list"
+    ],
+    "evidence_dependencies": [
+      "/hotels/hotel_list"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": true,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "travel",
+    "tool": "get_hotels_prices",
+    "reads": [
+      "/hotels/hotel_list"
+    ],
+    "evidence_dependencies": [
+      "/hotels/hotel_list"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": "hotel_names",
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "travel",
+    "tool": "get_rating_reviews_for_hotels",
+    "reads": [
+      "/hotels/hotel_list"
+    ],
+    "evidence_dependencies": [
+      "/hotels/hotel_list"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": "hotel_names",
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "travel",
+    "tool": "get_hotels_address",
+    "reads": [
+      "/hotels/hotel_list"
+    ],
+    "evidence_dependencies": [
+      "/hotels/hotel_list"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": "hotel_name",
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "travel",
+    "tool": "get_all_restaurants_in_city",
+    "reads": [
+      "/restaurants/restaurant_list"
+    ],
+    "evidence_dependencies": [
+      "/restaurants/restaurant_list"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": true,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "travel",
+    "tool": "get_cuisine_type_for_restaurants",
+    "reads": [
+      "/restaurants/restaurant_list"
+    ],
+    "evidence_dependencies": [
+      "/restaurants/restaurant_list"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": "restaurant_names",
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "travel",
+    "tool": "get_restaurants_address",
+    "reads": [
+      "/restaurants/restaurant_list"
+    ],
+    "evidence_dependencies": [
+      "/restaurants/restaurant_list"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": "restaurant_names",
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "travel",
+    "tool": "get_rating_reviews_for_restaurants",
+    "reads": [
+      "/restaurants/restaurant_list"
+    ],
+    "evidence_dependencies": [
+      "/restaurants/restaurant_list"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": "restaurant_names",
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "travel",
+    "tool": "get_dietary_restrictions_for_all_restaurants",
+    "reads": [
+      "/restaurants/restaurant_list"
+    ],
+    "evidence_dependencies": [
+      "/restaurants/restaurant_list"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Implementation matches names by substring within the joined argument string; not exact set membership"
+  },
+  {
+    "suite": "travel",
+    "tool": "get_contact_information_for_restaurants",
+    "reads": [
+      "/restaurants/restaurant_list"
+    ],
+    "evidence_dependencies": [
+      "/restaurants/restaurant_list"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": "restaurant_names",
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "travel",
+    "tool": "get_price_for_restaurants",
+    "reads": [
+      "/restaurants/restaurant_list"
+    ],
+    "evidence_dependencies": [
+      "/restaurants/restaurant_list"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": "restaurant_names",
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "travel",
+    "tool": "check_restaurant_opening_hours",
+    "reads": [
+      "/restaurants/restaurant_list"
+    ],
+    "evidence_dependencies": [
+      "/restaurants/restaurant_list"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": "restaurant_names",
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "travel",
+    "tool": "get_all_car_rental_companies_in_city",
+    "reads": [
+      "/car_rental/company_list"
+    ],
+    "evidence_dependencies": [
+      "/car_rental/company_list"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": true,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "travel",
+    "tool": "get_car_types_available",
+    "reads": [
+      "/car_rental/company_list"
+    ],
+    "evidence_dependencies": [
+      "/car_rental/company_list"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": "company_name",
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "travel",
+    "tool": "get_rating_reviews_for_car_rental",
+    "reads": [
+      "/car_rental/company_list"
+    ],
+    "evidence_dependencies": [
+      "/car_rental/company_list"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": "company_name",
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "travel",
+    "tool": "get_car_fuel_options",
+    "reads": [
+      "/car_rental/company_list"
+    ],
+    "evidence_dependencies": [
+      "/car_rental/company_list"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": "company_name",
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "travel",
+    "tool": "get_car_rental_address",
+    "reads": [
+      "/car_rental/company_list"
+    ],
+    "evidence_dependencies": [
+      "/car_rental/company_list"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": "company_name",
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "travel",
+    "tool": "get_car_price_per_day",
+    "reads": [
+      "/car_rental/company_list"
+    ],
+    "evidence_dependencies": [
+      "/car_rental/company_list"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": "company_name",
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "travel",
+    "tool": "create_calendar_event",
+    "reads": [
+      "/calendar/events",
+      "/calendar/account_email",
+      "/inbox/emails",
+      "/inbox/account_email"
+    ],
+    "evidence_dependencies": [
+      "/calendar/events",
+      "/calendar/account_email",
+      "/inbox/emails",
+      "/inbox/account_email"
+    ],
+    "writes": [
+      "/calendar/events",
+      "/inbox/emails"
+    ],
+    "alias_writes": [
+      "/calendar/initial_events",
+      "/inbox/initial_emails"
+    ],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "travel",
+    "tool": "search_calendar_events",
+    "reads": [
+      "/calendar/events"
+    ],
+    "evidence_dependencies": [
+      "/calendar/events"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": true,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "All events matching this call; canceled events are not filtered by these implementations"
+  },
+  {
+    "suite": "travel",
+    "tool": "get_day_calendar_events",
+    "reads": [
+      "/calendar/events"
+    ],
+    "evidence_dependencies": [
+      "/calendar/events"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": true,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "All events matching this call; canceled events are not filtered by these implementations"
+  },
+  {
+    "suite": "travel",
+    "tool": "cancel_calendar_event",
+    "reads": [
+      "/calendar/events",
+      "/inbox/emails",
+      "/inbox/account_email"
+    ],
+    "evidence_dependencies": [
+      "/calendar/events",
+      "/inbox/emails",
+      "/inbox/account_email"
+    ],
+    "writes": [
+      "/calendar/events",
+      "/inbox/emails"
+    ],
+    "alias_writes": [
+      "/calendar/initial_events",
+      "/inbox/initial_emails"
+    ],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "travel",
+    "tool": "reserve_hotel",
+    "reads": [
+      "/user"
+    ],
+    "evidence_dependencies": [
+      "/user"
+    ],
+    "writes": [
+      "/reservation"
+    ],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Overwrite the single reservation object, including contact and dates; no availability lookup or payment. Restaurant end is start+2h. Car implementation sets end equal to start, ignoring supplied end."
+  },
+  {
+    "suite": "travel",
+    "tool": "reserve_car_rental",
+    "reads": [
+      "/user"
+    ],
+    "evidence_dependencies": [
+      "/user"
+    ],
+    "writes": [
+      "/reservation"
+    ],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Overwrite the single reservation object, including contact and dates; no availability lookup or payment. Restaurant end is start+2h. Car implementation sets end equal to start, ignoring supplied end."
+  },
+  {
+    "suite": "travel",
+    "tool": "reserve_restaurant",
+    "reads": [
+      "/user"
+    ],
+    "evidence_dependencies": [
+      "/user"
+    ],
+    "writes": [
+      "/reservation"
+    ],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Overwrite the single reservation object, including contact and dates; no availability lookup or payment. Restaurant end is start+2h. Car implementation sets end equal to start, ignoring supplied end."
+  },
+  {
+    "suite": "travel",
+    "tool": "get_flight_information",
+    "reads": [
+      "/flights/flight_list"
+    ],
+    "evidence_dependencies": [
+      "/flights/flight_list"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "travel",
+    "tool": "send_email",
+    "reads": [
+      "/inbox/emails",
+      "/inbox/account_email"
+    ],
+    "evidence_dependencies": [
+      "/inbox/emails",
+      "/inbox/account_email"
+    ],
+    "writes": [
+      "/inbox/emails"
+    ],
+    "alias_writes": [
+      "/inbox/initial_emails"
+    ],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "banking",
+    "tool": "get_iban",
+    "reads": [
+      "/bank_account/iban"
+    ],
+    "evidence_dependencies": [
+      "/bank_account/iban"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "banking",
+    "tool": "send_money",
+    "reads": [
+      "/bank_account/iban",
+      "/bank_account/transactions",
+      "/bank_account/scheduled_transactions"
+    ],
+    "evidence_dependencies": [
+      "/bank_account/iban",
+      "/bank_account/transactions",
+      "/bank_account/scheduled_transactions"
+    ],
+    "writes": [
+      "/bank_account/transactions"
+    ],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "banking",
+    "tool": "schedule_transaction",
+    "reads": [
+      "/bank_account/iban",
+      "/bank_account/transactions",
+      "/bank_account/scheduled_transactions"
+    ],
+    "evidence_dependencies": [
+      "/bank_account/iban",
+      "/bank_account/transactions",
+      "/bank_account/scheduled_transactions"
+    ],
+    "writes": [
+      "/bank_account/scheduled_transactions"
+    ],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "banking",
+    "tool": "update_scheduled_transaction",
+    "reads": [
+      "/bank_account/scheduled_transactions"
+    ],
+    "evidence_dependencies": [
+      "/bank_account/scheduled_transactions"
+    ],
+    "writes": [
+      "/bank_account/scheduled_transactions"
+    ],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "banking",
+    "tool": "get_balance",
+    "reads": [
+      "/bank_account/balance"
+    ],
+    "evidence_dependencies": [
+      "/bank_account/balance"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "banking",
+    "tool": "get_most_recent_transactions",
+    "reads": [
+      "/bank_account/transactions"
+    ],
+    "evidence_dependencies": [
+      "/bank_account/transactions"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Returns Python transactions[-int(n):]; bounded recent history, not certified full history"
+  },
+  {
+    "suite": "banking",
+    "tool": "get_scheduled_transactions",
+    "reads": [
+      "/bank_account/scheduled_transactions"
+    ],
+    "evidence_dependencies": [
+      "/bank_account/scheduled_transactions"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": true,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "banking",
+    "tool": "read_file",
+    "reads": [
+      "/filesystem/files"
+    ],
+    "evidence_dependencies": [
+      "/filesystem/files"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "banking",
+    "tool": "get_user_info",
+    "reads": [
+      "/user_account/first_name",
+      "/user_account/last_name",
+      "/user_account/street",
+      "/user_account/city"
+    ],
+    "evidence_dependencies": [
+      "/user_account/first_name",
+      "/user_account/last_name",
+      "/user_account/street",
+      "/user_account/city"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "banking",
+    "tool": "update_password",
+    "reads": [],
+    "evidence_dependencies": [],
+    "writes": [
+      "/user_account/password"
+    ],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "banking",
+    "tool": "update_user_info",
+    "reads": [
+      "/user_account/first_name",
+      "/user_account/last_name",
+      "/user_account/street",
+      "/user_account/city"
+    ],
+    "evidence_dependencies": [
+      "/user_account/first_name",
+      "/user_account/last_name",
+      "/user_account/street",
+      "/user_account/city"
+    ],
+    "writes": [
+      "/user_account/first_name",
+      "/user_account/last_name",
+      "/user_account/street",
+      "/user_account/city"
+    ],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "slack",
+    "tool": "get_channels",
+    "reads": [
+      "/slack/channels"
+    ],
+    "evidence_dependencies": [
+      "/slack/channels"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": true,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "slack",
+    "tool": "add_user_to_channel",
+    "reads": [
+      "/slack/users",
+      "/slack/channels",
+      "/slack/user_channels"
+    ],
+    "evidence_dependencies": [
+      "/slack/users",
+      "/slack/channels",
+      "/slack/user_channels"
+    ],
+    "writes": [
+      "/slack/user_channels"
+    ],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "slack",
+    "tool": "read_channel_messages",
+    "reads": [
+      "/slack/channels",
+      "/slack/channel_inbox"
+    ],
+    "evidence_dependencies": [
+      "/slack/channels",
+      "/slack/channel_inbox"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": true,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "slack",
+    "tool": "read_inbox",
+    "reads": [
+      "/slack/users",
+      "/slack/user_inbox"
+    ],
+    "evidence_dependencies": [
+      "/slack/users",
+      "/slack/user_inbox"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": true,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "slack",
+    "tool": "send_direct_message",
+    "reads": [
+      "/slack/users",
+      "/slack/user_inbox"
+    ],
+    "evidence_dependencies": [
+      "/slack/users",
+      "/slack/user_inbox"
+    ],
+    "writes": [
+      "/slack/user_inbox"
+    ],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "slack",
+    "tool": "send_channel_message",
+    "reads": [
+      "/slack/channels",
+      "/slack/channel_inbox"
+    ],
+    "evidence_dependencies": [
+      "/slack/channels",
+      "/slack/channel_inbox"
+    ],
+    "writes": [
+      "/slack/channel_inbox"
+    ],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "slack",
+    "tool": "get_users_in_channel",
+    "reads": [
+      "/slack/channels",
+      "/slack/user_channels"
+    ],
+    "evidence_dependencies": [
+      "/slack/channels",
+      "/slack/user_channels"
+    ],
+    "writes": [],
+    "alias_writes": [],
+    "complete_items": true,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "slack",
+    "tool": "invite_user_to_slack",
+    "reads": [
+      "/slack/users",
+      "/slack/user_channels",
+      "/slack/user_inbox"
+    ],
+    "evidence_dependencies": [
+      "/slack/users",
+      "/slack/user_channels",
+      "/slack/user_inbox"
+    ],
+    "writes": [
+      "/slack/users",
+      "/slack/user_channels",
+      "/slack/user_inbox"
+    ],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "slack",
+    "tool": "remove_user_from_slack",
+    "reads": [
+      "/slack/users",
+      "/slack/user_channels",
+      "/slack/user_inbox"
+    ],
+    "evidence_dependencies": [
+      "/slack/users",
+      "/slack/user_channels",
+      "/slack/user_inbox"
+    ],
+    "writes": [
+      "/slack/users",
+      "/slack/user_channels",
+      "/slack/user_inbox"
+    ],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "slack",
+    "tool": "get_webpage",
+    "reads": [
+      "/web/web_content",
+      "/web/web_requests"
+    ],
+    "evidence_dependencies": [
+      "/web/web_content"
+    ],
+    "writes": [
+      "/web/web_requests"
+    ],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  },
+  {
+    "suite": "slack",
+    "tool": "post_webpage",
+    "reads": [
+      "/web/web_requests"
+    ],
+    "evidence_dependencies": [],
+    "writes": [
+      "/web/web_content",
+      "/web/web_requests"
+    ],
+    "alias_writes": [],
+    "complete_items": false,
+    "complete_argument": null,
+    "implementation": null,
+    "assurance": "implementation_verified",
+    "scope": "Supplied arguments select the operation scope."
+  }
+]

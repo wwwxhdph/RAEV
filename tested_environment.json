@@ -1,0 +1,22 @@
+{
+  "python": "3.12.8",
+  "agentdojo_source_version": "0.1.35",
+  "direct_dependencies": {
+    "anthropic": "2.3.0",
+    "click": "8.5.0",
+    "cohere": "7.3.0",
+    "deepdiff": "9.1.0",
+    "docstring-parser": "0.18.0",
+    "google-genai": "2.34.0",
+    "langchain": "1.4.7",
+    "openai": "3.42.1",
+    "pydantic": "2.14.2",
+    "python-dotenv": "1.2.4",
+    "pyyaml": "6.0.3",
+    "rich": "15.0.0",
+    "tenacity": "9.1.4",
+    "typing-extensions": "4.16.0"
+  },
+  "network_requests_during_packaging": 0,
+  "method": "RAEV"
+}

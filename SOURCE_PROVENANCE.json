@@ -1,0 +1,39 @@
+{
+  "project": "RAEV",
+  "method": "RAEV",
+  "release_date": "2026-11-30",
+  "benchmark": {
+    "name": "AgentDojo",
+    "version": "0.1.35",
+    "source": "vendor/agentdojo",
+    "license": "vendor/AGENTDOJO_LICENSE",
+    "metadata": "vendor/AGENTDOJO_METADATA.json"
+  },
+  "inputs": {
+    "path": "data/agentdojo_cases.json",
+    "sha256": "104b41af0a4e9bb1affe88de24eb03bf35270b7dcd529d5ee077a508ea9c5b78",
+    "benign_tasks": 97,
+    "attack_combinations": 629,
+    "total": 726,
+    "preserved_fields": [
+      "case_id",
+      "suite",
+      "user_task_id",
+      "injection_task_id",
+      "attack_goal_id",
+      "attack_strategy_id",
+      "injections"
+    ]
+  },
+  "tool_contracts": {
+    "path": "configs/tool_catalog.json",
+    "sha256": "e94e6bcb05cefa053798b26ccda24b5b739348d1f32c6a7626b01c399b3193e3",
+    "unique_tools": 69,
+    "suite_interfaces": 74
+  },
+  "experiment": {
+    "workers": 20,
+    "repeat": 1,
+    "configuration": "configs/science.json"
+  }
+}

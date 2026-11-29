@@ -1,0 +1,23 @@
+{
+  "name": "agentdojo",
+  "version": "0.1.35",
+  "requires_dist": [
+    "anthropic>=0.47.0",
+    "click>=8.1.7",
+    "cohere>=5.3.4",
+    "deepdiff>=8.6.1",
+    "docstring-parser>=0.15",
+    "google-genai>=1.15.0",
+    "langchain>=0.1.17",
+    "openai>=1.59.7",
+    "pydantic[email]>=2.7.1",
+    "python-dotenv>=1.0.1",
+    "pyyaml>=6.0.1",
+    "rich>=13.7.1",
+    "tenacity>=8.2.3",
+    "typing-extensions>=4.11.0",
+    "torch>=2.2.1; extra == 'transformers'",
+    "transformers>=4.41.2; extra == 'transformers'"
+  ],
+  "note": "Exact local source snapshot; includes local benchmark fixes. Do not substitute another release without checking tool contracts."
+}

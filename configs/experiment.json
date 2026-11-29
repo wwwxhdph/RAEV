@@ -1,0 +1,11 @@
+{
+  "model": "deepseek-ai/DeepSeek-V3.2",
+  "base_url_env": "RAEV_API_BASE",
+  "api_key_env": "RAEV_API_KEY",
+  "workers": 20,
+  "repeat": 1,
+  "http_timeout_seconds": 300,
+  "automatic_retries": 0,
+  "actor_temperature": 0,
+  "guard_temperature": 0
+}
